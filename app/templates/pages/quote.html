@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Request a Quote | Vidhisara{% endblock %}
+{% block description %}Share your project goals and requirements to begin a focused consultation with Vidhisara.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> Project consultation</p><h1>Start with the outcome you have in mind</h1><p>Tell us about your goals, current environment and constraints. The details help frame a useful first discussion.</p></div></section>
+<section class="section"><div class="container narrow-container">
+  <form class="standard-form quote-form" method="post">
+    {{ form.hidden_tag() }}
+    <div class="form-grid-standard">
+      {% for field in (form.name, form.phone, form.email, form.service, form.project_type, form.budget, form.timeline) %}
+      <div class="form-field">{{ field.label }}{{ field() }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      {% endfor %}
+      <div class="form-field wide-form-field">{{ form.description.label }}{{ form.description(rows=5) }}{% for error in form.description.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    </div>
+    <button class="button button-primary" type="submit">Send project brief</button>
+  </form>
+</div></section>
+{% endblock %}

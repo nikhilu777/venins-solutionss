@@ -1,0 +1,6 @@
+PLACEHOLDERS = {
+    "PHONE": "[PHONE]",
+    "EMAIL": "[EMAIL]",
+    "ADDRESS": "[ADDRESS]",
+    "ESTABLISHED_YEAR": "[ESTABLISHED_YEAR]",
+}

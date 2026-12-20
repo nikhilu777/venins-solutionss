@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Industries | Vidhisara{% endblock %}
+{% block description %}See how Vidhisara applies software, data and AI expertise to the operational realities of finance, healthcare, commerce, manufacturing and growing businesses.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> Industries</p><h1>Technology shaped by the way your industry works</h1><p>We account for the workflows, information needs and operating constraints behind every technology decision.</p></div></section>
+<section class="section">
+  <div class="container industry-detail-list">
+    {% set industries = [
+    ('banking-finance','bi-bank','Banking & Finance','Strengthen reporting, data governance and dependable financial operations.','Risk and compliance reporting, document workflows and anomaly analysis.'),
+    ('healthcare','bi-heart-pulse','Healthcare','Connect clinical and operational information with privacy and access requirements in view.','Knowledge retrieval, administrative automation and operational analytics.'),
+    ('retail','bi-bag','Retail & E-commerce','Bring commerce, inventory and customer insight into a more connected picture.','Demand forecasting, service automation and product performance analysis.'),
+    ('manufacturing','bi-buildings','Manufacturing','Make production, supply-chain and equipment information more useful to operations.','Condition monitoring, maintenance insights and production analytics.'),
+    ('technology','bi-broadcast','IT & Technology','Support evolving products, platforms and engineering operations with scalable systems.','Product analytics, cloud operations and engineering workflow automation.'),
+    ('startups-smes','bi-rocket-takeoff','Startups & SMEs','Build a strong digital foundation that can adapt as the business and roadmap grow.','Operational reporting, customer support workflows and practical automation.')] %}
+    {% for slug, icon, title, desc, use in industries %}
+    <article id="{{ slug }}" class="industry-detail reveal"><span class="icon-badge"><i class="bi {{ icon }}"></i></span><div><h2>{{ title }}</h2><p>{{ desc }}</p><p><strong>Illustrative opportunities:</strong> {{ use }}</p></div><a class="button button-outline" href="/contact">Discuss your priorities</a></article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

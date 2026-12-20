@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Careers | Vidhisara{% endblock %}
+{% block description %}Explore opportunities to work on software, data and applied AI challenges with Vidhisara.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> Careers</p><h1>Build thoughtful technology. Grow your craft.</h1><p>Explore opportunities to work on meaningful software, data and AI challenges with care, curiosity and engineering discipline.</p></div></section>
+<section class="section"><div class="container">
+  <div class="section-heading"><p class="eyebrow"><span></span> Join our team</p><h2>Explore current openings</h2></div>
+  <div class="job-list">
+  {% for job in jobs %}
+    <article><div><h3>{{ job.title }}</h3><p><span><i class="bi bi-geo-alt"></i> {{ job.location }}</span><span><i class="bi bi-clock"></i> {{ job.type }}</span><span><i class="bi bi-person-badge"></i> {{ job.experience }}</span></p></div><a class="button button-outline" href="/careers/{{ job.slug }}">View role</a></article>
+  {% else %}
+    <p class="empty-state">There are no open roles listed right now. For future opportunities, <a href="/contact">start a conversation with us</a>.</p>
+  {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Vidhisara Insights{% endblock %}
+{% block content %}
+<article><section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> {{ post.category.name if post.category else 'Insight' }}</p><h1>{{ post.title }}</h1><p>By {{ post.author }} · {{ post.published_at.strftime('%d %b %Y') if post.published_at else '' }}</p></div></section>
+<section class="section"><div class="container article-layout"><aside><strong>Table of contents</strong><a href="#article-body">Overview</a><a href="#related">Related insights</a></aside><div id="article-body" class="article-body">{{ post.body|safe }}</div></aside></div></section>
+<section id="related" class="section bg-alt"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span> Continue reading</p><h2>Related insights</h2></div><div class="post-grid">{% for item in related %}<article class="post-card"><h3><a href="/insights/{{ item.slug }}">{{ item.title }}</a></h3><p>{{ item.excerpt }}</p></article>{% endfor %}</div></div></section></article>
+{% endblock %}

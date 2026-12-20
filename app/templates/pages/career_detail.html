@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} | Careers | Vidhisara{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> Careers</p><h1>{{ job.title }}</h1><p>{{ job.location }} · {{ job.type }} · {{ job.experience }}</p></div></section>
+<section class="section"><div class="container split-layout career-layout">
+  <div><p class="eyebrow"><span></span> Role overview</p><h2>About this position</h2>{{ job.description }}</div>
+  <form class="standard-form" method="post" enctype="multipart/form-data">
+    <h2>Apply for this role</h2>
+    <div class="form-field"><label>Name</label><input name="name" required></div>
+    <div class="form-field"><label>Email</label><input type="email" name="email" required></div>
+    <div class="form-field"><label>Phone</label><input name="phone" required></div>
+    <div class="form-field"><label>Experience</label><input name="experience" required></div>
+    <div class="form-field"><label>Cover note</label><textarea name="note" rows="4"></textarea></div>
+    <div class="form-field"><label>Resume (PDF, DOC or DOCX)</label><input type="file" name="resume" accept=".pdf,.doc,.docx" required></div>
+    <button class="button button-primary" type="submit">Submit application</button>
+  </form>
+</div></section>
+{% endblock %}

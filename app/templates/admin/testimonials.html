@@ -1,0 +1,1 @@
+{% extends "admin/base.html" %}{% block body %}<div class="admin-shell">{% include "admin/sidebar.html" %}<main class="admin-main"><h1>Testimonials</h1><div class="admin-table"><div><strong>Person</strong><strong>Role</strong></div>{% for item in items %}<div><span>{{ item.person }}</span><span>{{ item.role }}</span></div>{% endfor %}</div></main></div>{% endblock %}

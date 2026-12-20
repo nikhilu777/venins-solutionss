@@ -1,0 +1,2 @@
+{% extends "admin/base.html" %}
+{% block body %}<div class="admin-shell">{% include "admin/sidebar.html" %}<main class="admin-main"><h1>Dashboard</h1><div class="admin-stats">{% for label, value in [('Enquiries',counts.enquiries),('Quotes',counts.quotes),('Applications',counts.applications),('Posts',counts.posts)] %}<article><span>{{ label }}</span><strong>{{ value }}</strong></article>{% endfor %}</div></main></div>{% endblock %}

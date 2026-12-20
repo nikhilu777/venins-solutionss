@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block body %}
+<main class="admin-login">
+  <form method="post" class="standard-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h1>Vidhisara Admin</h1>
+    {% if error %}<p class="field-error">{{ error }}</p>{% endif %}
+    <div class="form-field"><label>Email</label><input type="email" name="email" required></div>
+    <div class="form-field"><label>Password</label><input type="password" name="password" required></div>
+    <button class="button button-primary" type="submit">Sign in</button>
+  </form>
+</main>
+{% endblock %}

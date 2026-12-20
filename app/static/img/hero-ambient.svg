@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="68%" cy="48%" r="55%">
+      <stop stop-color="#8c75f4" stop-opacity=".3"/>
+      <stop offset=".58" stop-color="#5285ef" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="290" y1="170" x2="820" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7656e8" stop-opacity=".48"/>
+      <stop offset=".52" stop-color="#5275ed" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#32a9e2" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="line" x1="360" y1="140" x2="760" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#795be8"/>
+      <stop offset="1" stop-color="#348fe5"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="612" cy="350" rx="270" ry="252" fill="url(#halo)"/>
+  <path d="M404 186c87-63 203-48 265 18 67 72 52 178-7 244-58 66-162 102-249 72-92-31-146-121-128-209 12-57 53-96 119-125Z" fill="url(#ribbon)" fill-opacity=".42"/>
+  <path d="M346 266c69-94 205-143 319-92 112 49 164 167 119 269-45 102-170 158-286 121-92-30-157-104-172-190" stroke="url(#line)" stroke-opacity=".56" stroke-width="2"/>
+  <path d="M421 158c126-34 269 30 302 149 31 111-43 231-160 263-110 30-226-24-265-122" stroke="url(#line)" stroke-opacity=".36" stroke-width="16"/>
+  <path d="M489 219c80-24 167 20 189 98 21 75-30 155-107 176-73 20-151-15-177-81" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
+  <path d="M397 465c71 57 172 72 260 30" stroke="#6b69e9" stroke-opacity=".42" stroke-width="2"/>
+  <circle cx="731" cy="277" r="7" fill="#6b63e6" fill-opacity=".58"/>
+  <circle cx="429" cy="505" r="5" fill="#439be5" fill-opacity=".56"/>
+</svg>

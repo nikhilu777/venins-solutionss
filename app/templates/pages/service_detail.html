@@ -1,0 +1,120 @@
+{% set names = {'data-analytics':'Data Analytics','dba':'Database Administration','web-development':'Web Application Development','ai-solutions':'AI Solutions','it-solutions':'IT Software Solutions'} %}
+{% set service_content = {
+  'data-analytics': {
+    'headline': 'Make trusted data a practical business asset',
+    'summary': 'Connect information, reporting and analytics so teams can see what is happening and make more informed decisions.',
+    'overview_heading': 'From disconnected sources to decision-ready insight',
+    'overview': 'We help assess data needs, structure reliable pipelines and create reporting that answers the questions your teams need to act on. The approach is tailored to your platforms, data quality and governance requirements.',
+    'offerings': [
+      ('bi-compass', 'Analytics strategy', 'Prioritize use cases, measures and data models before implementation.'),
+      ('bi-arrow-left-right', 'Data engineering', 'Connect sources and build maintainable ETL or ELT pipelines.'),
+      ('bi-bar-chart-line', 'BI and reporting', 'Create dashboards and reports for operational and leadership needs.'),
+      ('bi-graph-up-arrow', 'Advanced analytics', 'Explore trends and predictive methods when the data and use case support them.')
+    ]
+  },
+  'dba': {
+    'headline': 'Keep business-critical data dependable',
+    'summary': 'Strengthen database performance, availability and recovery with practical operational expertise.',
+    'overview_heading': 'Database operations designed for continuity',
+    'overview': 'We help teams understand database risks, improve performance and plan reliable operations across on-premise and cloud environments. Recommendations are grounded in your workloads, service requirements and existing controls.',
+    'offerings': [
+      ('bi-diagram-3', 'Architecture and design', 'Shape database environments around workload, growth and availability needs.'),
+      ('bi-speedometer2', 'Performance tuning', 'Identify bottlenecks and prioritize improvements to queries and configuration.'),
+      ('bi-shield-check', 'Security and governance', 'Review access, auditing and operational practices against your requirements.'),
+      ('bi-arrow-counterclockwise', 'Backup and recovery', 'Strengthen backup routines and recovery planning for critical data.')
+    ]
+  },
+  'web-development': {
+    'headline': 'Build digital products that fit your business',
+    'summary': 'Design and develop secure web applications, APIs and integrations around the needs of your users and teams.',
+    'overview_heading': 'From a clear product brief to maintainable software',
+    'overview': 'We work with stakeholders to clarify user needs, choose an appropriate architecture and deliver software that can evolve. Projects can include new applications, integration work or modernization of existing systems.',
+    'offerings': [
+      ('bi-window', 'Web applications', 'Create responsive customer, employee and operational experiences.'),
+      ('bi-braces', 'APIs and integration', 'Connect applications and services through documented interfaces.'),
+      ('bi-arrow-repeat', 'Application modernization', 'Improve legacy systems through focused, incremental change.'),
+      ('bi-check2-square', 'Quality and handover', 'Support testing, documentation and knowledge transfer throughout delivery.')
+    ]
+  },
+  'ai-solutions': {
+    'headline': 'Move AI from experimentation to useful work',
+    'summary': 'Identify focused AI opportunities and build them with controlled data, clear boundaries and human review.',
+    'overview_heading': 'Applied AI with practical guardrails',
+    'overview': 'We help evaluate where AI can support a real workflow, select an appropriate approach and integrate it with approved information. Each solution is considered in the context of accuracy, privacy, oversight and ongoing operations.',
+    'offerings': [
+      ('bi-search', 'Use-case discovery', 'Assess workflows, data readiness and success measures before building.'),
+      ('bi-chat-square-text', 'Knowledge assistants', 'Explore grounded search and question-answering over approved content.'),
+      ('bi-arrow-repeat', 'Workflow automation', 'Reduce repetitive steps while keeping review and exception handling visible.'),
+      ('bi-shield-check', 'Governance and evaluation', 'Plan testing, monitoring, access controls and human oversight.')
+    ]
+  },
+  'it-solutions': {
+    'headline': 'Make confident decisions about your technology roadmap',
+    'summary': 'Align architecture, modernization and delivery choices with business priorities and operational realities.',
+    'overview_heading': 'A practical technology direction for what comes next',
+    'overview': 'We help teams assess their current environment, clarify constraints and plan changes in manageable stages. The focus is on fit-for-purpose architecture, integration and delivery decisions—not technology for its own sake.',
+    'offerings': [
+      ('bi-signpost-split', 'Architecture and roadmap', 'Translate business needs into an actionable technology direction.'),
+      ('bi-cloud-arrow-up', 'Cloud and modernization', 'Evaluate migration and modernization options for your environment.'),
+      ('bi-diagram-3', 'Systems integration', 'Plan how platforms, data and applications work together.'),
+      ('bi-kanban', 'Delivery governance', 'Set priorities, dependencies and decision points for implementation.')
+    ]
+  }
+} %}
+{% set copy = service_content[slug] %}
+{% extends "base.html" %}
+{% block title %}{{ names[slug] }} | Vidhisara{% endblock %}
+{% block description %}{{ copy.summary }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> {{ names[slug] }}</p><h1>{{ copy.headline }}</h1><p>{{ copy.summary }}</p></div></section>
+<section class="section">
+  <div class="container split-layout detail-layout">
+    <div><p class="eyebrow"><span></span> Overview</p><h2>{{ copy.overview_heading }}</h2><p>{{ copy.overview }}</p><ul class="check-list"><li><i class="bi bi-check-circle-fill"></i> Recommendations tied to your priorities</li><li><i class="bi bi-check-circle-fill"></i> Clear decisions, scope and documentation</li><li><i class="bi bi-check-circle-fill"></i> Knowledge sharing for ongoing ownership</li></ul></div>
+    <div class="detail-visual detail-art detail-art--{{ slug }}" role="group" aria-label="{{ names[slug] }} capability diagram">
+      <div class="detail-art-heading"><span>CAPABILITY BLUEPRINT</span><i class="bi bi-diagram-3"></i></div>
+      <div class="detail-art-center"><span class="detail-art-symbol"><i class="bi bi-stars"></i></span><small>VIDHISARA</small><strong>{{ names[slug] }}</strong><span>Built around your needs</span></div>
+      <div class="detail-art-flow">
+        {% if slug == 'dba' %}
+        <span><i class="bi bi-activity"></i><strong>Monitor</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-shield-check"></i><strong>Protect</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-arrow-counterclockwise"></i><strong>Recover</strong></span>
+        {% elif slug == 'data-analytics' %}
+        <span><i class="bi bi-plug"></i><strong>Connect</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-bar-chart-line"></i><strong>Understand</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-lightbulb"></i><strong>Act</strong></span>
+        {% elif slug == 'web-development' %}
+        <span><i class="bi bi-pencil-square"></i><strong>Design</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-code-slash"></i><strong>Engineer</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-box-arrow-up-right"></i><strong>Evolve</strong></span>
+        {% else %}
+        <span><i class="bi bi-database-check"></i><strong>Ground</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-stars"></i><strong>Assist</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-person-check"></i><strong>Review</strong></span>
+        {% endif %}
+      </div>
+      <div class="detail-art-footer"><i class="bi bi-shield-check"></i> Secure by design <span>·</span> Ready to evolve</div>
+    </div>
+  </div>
+</section>
+<section class="section bg-alt">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow"><span></span> How we can help</p><h2>Services designed around your environment</h2></div>
+    <div class="offering-grid">
+      {% for icon, title, description in copy.offerings %}
+      <article><i class="bi {{ icon }}"></i><h3>{{ title }}</h3><p>{{ description }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% if slug == 'dba' %}
+<section class="section"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span> Platforms</p><h2>Supported database platforms</h2></div><div class="platform-table"><div><strong>Platform</strong><strong>Capabilities</strong></div><div><span>PostgreSQL</span><span>Administration, tuning, replication and recovery</span></div><div><span>MongoDB</span><span>Operations, performance and high availability</span></div><div><span>SQL Server</span><span>Maintenance, migrations and monitoring</span></div><div><span>Oracle</span><span>Administration, upgrades and resilience</span></div><div><span>MySQL</span><span>Backup, tuning and cloud operations</span></div></div></div></section>
+{% endif %}
+{% if slug == 'ai-solutions' %}
+<section class="section"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span> Responsible AI</p><h2>Deployment options shaped by your requirements</h2><p>Architecture, access and review practices should reflect the sensitivity and purpose of each use case.</p></div><div class="engagement-grid"><article><i class="bi bi-cloud"></i><h3>Cloud services</h3><p>Evaluate managed AI services for workloads that meet your data and control requirements.</p></article><article><i class="bi bi-shield-check"></i><h3>Private environments</h3><p>Consider deployment patterns for sensitive data, restricted access or specific infrastructure needs.</p></article><article><i class="bi bi-eye"></i><h3>Human oversight</h3><p>Define review, escalation and monitoring practices appropriate to the workflow.</p></article></div></div></section>
+{% endif %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow"><span></span> Common questions</p><h2>Frequently asked questions</h2></div>
+    <div class="faq-list">
+      <details><summary>How do you scope an engagement?<i class="bi bi-plus"></i></summary><p>We begin by understanding objectives, the existing environment, constraints and measures of success. Any proposed scope and next steps are discussed before work begins.</p></details>
+      <details><summary>Can you work with our existing team and systems?<i class="bi bi-plus"></i></summary><p>Yes. The working model can be shaped around your internal teams, approved workflows and current technology environment.</p></details>
+      <details><summary>What can a handover include?<i class="bi bi-plus"></i></summary><p>Depending on scope, handover may include documentation, operating guidance and knowledge-sharing sessions.</p></details>
+      <details><summary>Can we start with an assessment?<i class="bi bi-plus"></i></summary><p>Yes. A focused discovery or assessment can help clarify priorities and inform a practical delivery plan.</p></details>
+      <details><summary>How are sensitive requirements addressed?<i class="bi bi-plus"></i></summary><p>Data handling, access and security expectations are discussed as part of scoping and reflected in the agreed delivery approach.</p></details>
+    </div>
+  </div>
+</section>
+<section class="cta-banner"><div class="container cta-inner"><div><p class="eyebrow eyebrow-light"><span></span> Discuss your requirements</p><h2>Let’s shape the right next step.</h2></div><a class="button button-primary" href="/quote">Request a project consultation</a></div></section>
+{% endblock %}
