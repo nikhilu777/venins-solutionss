@@ -15,7 +15,15 @@ def services():
 
 @main_bp.route("/services/<slug>")
 def service_detail(slug):
-    allowed = {"data-analytics", "dba", "web-development", "ai-solutions", "it-solutions"}
+    allowed = {
+        "web-development",
+        "app-development",
+        "digital-marketing",
+        "data-analytics",
+        "dba",
+        "ai-solutions",
+        "it-solutions",
+    }
     if slug not in allowed:
         return render_template("errors/404.html"), 404
     return render_template("pages/service_detail.html", slug=slug)

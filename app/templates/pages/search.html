@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Search | Vidhisara{% endblock %}
-{% block description %}Search Vidhisara services and published insights.{% endblock %}
+{% block title %}Search | VENINS PVT LTD{% endblock %}
+{% block description %}Search VENINS PVT LTD services and published insights.{% endblock %}
 {% block content %}
 <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> Search</p><h1>Find the information you need</h1><p>Search our services and published perspectives.</p></div></section>
 <section class="section"><div class="container narrow-container"><form class="search-form" action="/search" method="get"><input name="q" value="{{ term }}" placeholder="Search services and insights" aria-label="Search"><button class="button button-primary" type="submit">Search</button></form>{% if term %}<h2>Search results for “{{ term }}”</h2>{% for result in results %}<a class="search-result" href="{{ result.url }}"><span>{{ result.type }}</span><strong>{{ result.title }}</strong></a>{% else %}<p>No matches found. Try a broader search term or explore our <a href="/services">services</a>.</p>{% endfor %}{% endif %}</div></section>

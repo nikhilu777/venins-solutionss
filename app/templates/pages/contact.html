@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Contact | Vidhisara{% endblock %}
-{% block description %}Start a conversation with Vidhisara about your software, data, database or AI priorities.{% endblock %}
+{% block title %}Contact | VENINS PVT LTD{% endblock %}
+{% block description %}Start a conversation with VENINS PVT LTD about your software, data, database or AI priorities.{% endblock %}
 {% block content %}
 <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> Contact</p><h1>Let’s talk about what you need to achieve</h1><p>Share the challenge, goal or opportunity on your mind. We’ll use your note to prepare a focused first conversation.</p></div></section>
 <section class="section"><div class="container split-layout">
   <form class="standard-form" method="post">
     {{ form.hidden_tag() }}
-    {% for field in (form.name, form.email, form.phone, form.company, form.service, form.message, form.consent) %}
-      <div class="form-field">{% if field.type == "BooleanField" %}{{ field() }} {{ field.label }}{% else %}{{ field.label }}{{ field(class="") }}{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    {% for field in (form.name, form.email, form.phone, form.service, form.message) %}
+      <div class="form-field">{{ field.label }}{{ field(class="") }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
     {% endfor %}
+    <p class="form-privacy-note">By sending this enquiry, you agree that we may contact you about your request. See our <a href="/privacy">Privacy Policy</a>.</p>
     <button class="button button-primary" type="submit">Send message</button>
   </form>
   <div class="contact-details"><p class="eyebrow"><span></span> What to expect</p><h2>A considered first conversation</h2><div class="contact-art" role="group" aria-label="Our first conversation follows three stages: listen, align and plan"><span class="contact-art-label">A CLEAR WAY FORWARD</span><div><i class="bi bi-chat-left-text"></i><strong>Listen</strong><small>Understand your goals</small></div><i class="bi bi-arrow-right"></i><div><i class="bi bi-compass"></i><strong>Align</strong><small>Explore the right approach</small></div><i class="bi bi-arrow-right"></i><div><i class="bi bi-braces-asterisk"></i><strong>Plan</strong><small>Agree on next steps</small></div></div><p class="contact-note">Please do not include passwords, credentials or sensitive personal information in your initial enquiry. If the discussion progresses, appropriate information-sharing practices can be agreed.</p></div>

@@ -1,5 +1,29 @@
-{% set names = {'data-analytics':'Data Analytics','dba':'Database Administration','web-development':'Web Application Development','ai-solutions':'AI Solutions','it-solutions':'IT Software Solutions'} %}
+{% set names = {'web-development':'Web Application Development','app-development':'App Development','digital-marketing':'Digital Marketing','data-analytics':'Data Analytics','dba':'Database Administration','ai-solutions':'AI Solutions','it-solutions':'IT Software Solutions'} %}
 {% set service_content = {
+  'app-development': {
+    'headline': 'Create mobile apps people love to use',
+    'summary': 'Build dependable iOS and Android applications with thoughtful user experiences and secure integrations.',
+    'overview_heading': 'From product idea to app-store ready experience',
+    'overview': 'We help shape mobile product requirements, design clear user flows and deliver applications that connect to your services and data. Delivery is planned around your platform, release needs and ongoing support model.',
+    'offerings': [
+      ('bi-phone', 'iOS and Android apps', 'Build cross-platform or native app experiences to fit your product needs.'),
+      ('bi-easel', 'Mobile experience design', 'Shape accessible user flows and responsive interface patterns.'),
+      ('bi-plug', 'API and platform integration', 'Connect mobile apps to secure services and existing systems.'),
+      ('bi-rocket-takeoff', 'Testing and release support', 'Prepare app quality checks, deployment and handover.')
+    ]
+  },
+  'digital-marketing': {
+    'headline': 'Turn digital reach into measurable growth',
+    'summary': 'Plan and improve digital campaigns with clear audiences, useful content and performance measurement.',
+    'overview_heading': 'Digital marketing guided by useful data',
+    'overview': 'We help connect your marketing goals to a practical channel and content plan, then use campaign and website data to understand what is working. Priorities can include organic visibility, paid campaigns and conversion improvements.',
+    'offerings': [
+      ('bi-search', 'Search visibility', 'Improve technical SEO, content structure and discoverability.'),
+      ('bi-megaphone', 'Campaign planning', 'Shape paid and organic campaigns around defined audiences and goals.'),
+      ('bi-pencil-square', 'Content and landing pages', 'Create clear digital experiences that support customer decisions.'),
+      ('bi-graph-up-arrow', 'Measurement and optimization', 'Track meaningful results and refine campaigns over time.')
+    ]
+  },
   'data-analytics': {
     'headline': 'Make trusted data a practical business asset',
     'summary': 'Connect information, reporting and analytics so teams can see what is happening and make more informed decisions.',
@@ -63,7 +87,7 @@
 } %}
 {% set copy = service_content[slug] %}
 {% extends "base.html" %}
-{% block title %}{{ names[slug] }} | Vidhisara{% endblock %}
+{% block title %}{{ names[slug] }} | VENINS PVT LTD{% endblock %}
 {% block description %}{{ copy.summary }}{% endblock %}
 {% block content %}
 <section class="page-hero"><div class="container"><p class="eyebrow eyebrow-light"><span></span> {{ names[slug] }}</p><h1>{{ copy.headline }}</h1><p>{{ copy.summary }}</p></div></section>
@@ -72,7 +96,7 @@
     <div><p class="eyebrow"><span></span> Overview</p><h2>{{ copy.overview_heading }}</h2><p>{{ copy.overview }}</p><ul class="check-list"><li><i class="bi bi-check-circle-fill"></i> Recommendations tied to your priorities</li><li><i class="bi bi-check-circle-fill"></i> Clear decisions, scope and documentation</li><li><i class="bi bi-check-circle-fill"></i> Knowledge sharing for ongoing ownership</li></ul></div>
     <div class="detail-visual detail-art detail-art--{{ slug }}" role="group" aria-label="{{ names[slug] }} capability diagram">
       <div class="detail-art-heading"><span>CAPABILITY BLUEPRINT</span><i class="bi bi-diagram-3"></i></div>
-      <div class="detail-art-center"><span class="detail-art-symbol"><i class="bi bi-stars"></i></span><small>VIDHISARA</small><strong>{{ names[slug] }}</strong><span>Built around your needs</span></div>
+      <div class="detail-art-center"><span class="detail-art-symbol"><i class="bi bi-stars"></i></span><small>VENINS PVT LTD</small><strong>{{ names[slug] }}</strong><span>Built around your needs</span></div>
       <div class="detail-art-flow">
         {% if slug == 'dba' %}
         <span><i class="bi bi-activity"></i><strong>Monitor</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-shield-check"></i><strong>Protect</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-arrow-counterclockwise"></i><strong>Recover</strong></span>
@@ -80,6 +104,10 @@
         <span><i class="bi bi-plug"></i><strong>Connect</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-bar-chart-line"></i><strong>Understand</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-lightbulb"></i><strong>Act</strong></span>
         {% elif slug == 'web-development' %}
         <span><i class="bi bi-pencil-square"></i><strong>Design</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-code-slash"></i><strong>Engineer</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-box-arrow-up-right"></i><strong>Evolve</strong></span>
+        {% elif slug == 'app-development' %}
+        <span><i class="bi bi-phone"></i><strong>Plan</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-code-slash"></i><strong>Build</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-rocket-takeoff"></i><strong>Launch</strong></span>
+        {% elif slug == 'digital-marketing' %}
+        <span><i class="bi bi-people"></i><strong>Reach</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-megaphone"></i><strong>Engage</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-graph-up-arrow"></i><strong>Grow</strong></span>
         {% else %}
         <span><i class="bi bi-database-check"></i><strong>Ground</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-stars"></i><strong>Assist</strong></span><i class="bi bi-arrow-right"></i><span><i class="bi bi-person-check"></i><strong>Review</strong></span>
         {% endif %}

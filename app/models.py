@@ -53,7 +53,7 @@ class Post(db.Model):
     title = db.Column(db.String(240), nullable=False)
     excerpt = db.Column(db.Text, nullable=False)
     body = db.Column(db.Text, nullable=False)
-    author = db.Column(db.String(120), nullable=False, default="Vidhisara")
+    author = db.Column(db.String(120), nullable=False, default="VENINS PVT LTD")
     published_at = db.Column(db.DateTime)
     status = db.Column(db.String(20), nullable=False, default="draft")
     category_id = db.Column(db.Integer, db.ForeignKey("category.id"))

@@ -1,6 +1,6 @@
-# Vidhisara Corporate Website
+# VENINS PVT LTD Corporate Website
 
-Production-oriented Flask implementation for Vidhisara IT services.
+Production-oriented Flask implementation for VENINS PVT LTD IT services.
 
 ## Features
 
@@ -19,8 +19,6 @@ python -m venv .venv
 .\\.venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
-flask db init
-flask db migrate -m "Initial database"
 flask db upgrade
 flask run
 ```
@@ -61,7 +59,7 @@ Create `/etc/systemd/system/vidhisara.service` with:
 
 ```ini
 [Unit]
-Description=Vidhisara Flask application
+Description=VENINS PVT LTD Flask application
 After=network.target
 
 [Service]

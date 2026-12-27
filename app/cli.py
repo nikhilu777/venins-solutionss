@@ -71,7 +71,7 @@ def register_cli(app):
                     title=title,
                     excerpt=excerpt,
                     body=f"<h2>Overview</h2><p>{excerpt}</p><h2>Key considerations</h2><p>Use clear requirements, appropriate controls and observable outcomes to guide delivery.</p>",
-                    author="Vidhisara",
+                    author="VENINS PVT LTD",
                     published_at=datetime.utcnow(),
                     status="published",
                     category=categories[category_name],

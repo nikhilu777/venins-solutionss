@@ -18,7 +18,11 @@ class BaseConfig:
     MAIL_USE_SSL = os.getenv("MAIL_USE_SSL", "false").lower() == "true"
     MAIL_USERNAME = os.getenv("MAIL_USERNAME")
     MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
-    MAIL_DEFAULT_SENDER = os.getenv("MAIL_DEFAULT_SENDER", "noreply@example.com")
+    MAIL_DEFAULT_SENDER = os.getenv(
+        "MAIL_DEFAULT_SENDER",
+        os.getenv("MAIL_USERNAME") or "veninspvtltd@gmail.com",
+    )
+    SALES_EMAIL = os.getenv("SALES_EMAIL", "veninspvtltd@gmail.com")
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", str(5 * 1024 * 1024)))
     UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", "uploads")
     TALISMAN_ENABLED = os.getenv("TALISMAN_ENABLED", "true").lower() == "true"
